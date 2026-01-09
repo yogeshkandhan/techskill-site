@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate Generator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center">🎓 Generate Your Certificate</h2>
+
+<div class="section light">
+    <input type="text" id="studentName" placeholder="Enter Your Name">
+    <input type="text" id="course" placeholder="Course Name">
+    <button onclick="generate()">Generate Certificate</button>
+    <br><br>
+    <canvas id="certCanvas" width="800" height="600" style="border:1px solid #000"></canvas>
+    <br><br>
+    <button onclick="download()">Download Certificate</button>
+</div>
+
+<script src="certificate.js"></script>
+
+</body>
+</html>

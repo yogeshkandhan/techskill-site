@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TechSkill Academy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>TechSkill Academy</h1>
+    <p>Learn Programming & IT Skills Online</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="#"onclick="logout()">Logout</a>
+    <a href="certificate.html">Certificate</a>
+</nav>
+
+<section class="hero">
+    <h2>Build Your Career with Tech Skills</h2>
+    <p>Learn Python, Web Development, AI, and more</p>
+    <button onclick="joinNow()">Join Now</button>
+</section>
+
+<section id="courses" class="section">
+    <h2>Our Courses</h2>
+
+    <div class="course-box">
+        <h3>Python Programming</h3>
+        <p>Learn Python from beginner to advanced.</p>
+    </div>
+
+    <div class="course-box">
+        <h3>Web Development</h3>
+        <p>HTML, CSS, JavaScript & Projects.</p>
+    </div>
+
+    <div class="course-box">
+        <h3>AI & Data Science</h3>
+        <p>Machine learning & data analysis.</p>
+    </div>
+</section>
+
+<section id="about" class="section light">
+    <h2>About Us</h2>
+    <p>
+        TechSkill Academy is an online learning platform helping students build
+        IT careers through modern technology education.
+    </p>
+</section>
+
+<section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="email" id="email" placeholder="Your Email">
+    <textarea id="message" placeholder="Your Message"></textarea>
+    <button onclick="sendMessage()">Send</button>
+
+    <p id="result"></p>
+</section>
+
+<footer>
+    <p>© 2026 TechSkill Academy | Created by Yogesh</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
