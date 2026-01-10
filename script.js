@@ -142,3 +142,13 @@ searchInput.addEventListener('input', (e) => {
         }
     });
 });
+document.getElementById("username").innerText = localStorage.getItem("user")
+
+function logout(){
+  localStorage.clear()
+  window.location = "index.html"
+}
+
+function generateCert(){
+  alert("Certificate generated 🎓")
+}

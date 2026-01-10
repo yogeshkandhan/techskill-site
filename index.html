@@ -13,8 +13,12 @@
 <meta property="og:title" content="TechSkill Academy | Build Your Career">
 <meta property="og:description" content="Free and professional IT courses for students.">
 <meta property="og:image" content="link-to-your-thumbnail.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <div class="course-card" data-aos="fade-up"> ... </div>
+<div class="bg-shape bg1"></div>
+<div class="bg-shape bg2"></div>
+<div class="bg-shape bg3"></div>
 <body>
     <div class="bubbles">
   <span></span>
@@ -23,7 +27,13 @@
   <span></span>
   <span></span>
 </div>
-
+<div class="navbar">
+  <div class="logo">TechSkill</div>
+  </div>
+<div class="menu">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+  </div>
 <header>
     <h1>TechSkill Academy</h1>
     <p>Learn Programming & IT Skills Online</p>
@@ -31,13 +41,29 @@
 
 <nav class="top-nav">
   <h2 class="logo">TechSkill</h2>
-  <div id="navLinks">
-    <a href="index.html">Home</a>
-    <a href="certificate.html">Certificate</a>
+  <div id="authButtons"></div>
+
+<script>
+const user = localStorage.getItem("user")
+
+if(user){
+  document.getElementById("authButtons").innerHTML = `
     <a href="dashboard.html">Dashboard</a>
-    <a href="login.html" id="loginBtn">Login</a>
-    <a href="#" onclick="logout()" id="logoutBtn" style="display:none">Logout</a>
-  </div>
+    <button onclick="logout()">Logout</button>
+  `
+}
+else{
+  document.getElementById("authButtons").innerHTML = `
+    <a href="login.html">Login</a>
+    <a href="signup.html">Signup</a>
+  `
+}
+
+function logout(){
+  localStorage.clear()
+  window.location="index.html"
+}
+</script>
   <button id="themeToggle" onclick="toggleTheme()">🌙</button>
 </nav>
 <section class="hero">
@@ -123,3 +149,35 @@
 <a href="pdf" download="Web_Development_Notes" class="download-btn">
    📥 Download Study Material (PDF)
 </a>
+<header class="navbar">
+    <div class="logo">TechSkill</div>
+    <div class="auth">
+        <a href="#">Login</a>
+        <a href="#">Signup</a>
+    </div>
+</header>
+
+<footer>
+   <div class="logo">TechSkill</div>
+</footer>
+ <body><div class="particles">
+  <div class="particle" style="top:80%; left:10%; width:12px; height:12px; animation-duration:6s;"></div>
+  <div class="particle" style="top:20%; left:50%; width:8px; height:8px; animation-duration:4s;"></div>
+  <div class="particle" style="top:60%; left:80%; width:15px; height:15px; animation-duration:8s;"></div>
+  <div class="particle" style="top:40%; left:30%; width:10px; height:10px; animation-duration:5s;"></div>
+  <div class="particle" style="top:10%; left:70%; width:7px; height:7px; animation-duration:7s;"></div>
+</div>
+</body>
+<section class="hero">
+  <div class="particles">
+    <!-- All particles go here -->
+  </div>
+
+  <h1>TechSkill Academy</h1>
+  <p>Learn Programming & IT Skills Online</p>
+
+  <div class="auth">
+    <a href="#" class="btn">Login</a>
+    <a href="#" class="btn">Signup</a>
+  </div>
+</section>

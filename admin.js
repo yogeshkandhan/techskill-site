@@ -32,3 +32,24 @@ function loadUsers() {
         }
     }
 }
+const api = "http://127.0.0.1:5000";
+
+fetch(api+"/users")
+.then(res=>res.json())
+.then(data=>{
+  let html="<tr><th>Name</th><th>Email</th></tr>";
+  data.forEach(u=>{
+    html += `<tr><td>${u.name}</td><td>${u.email}</td></tr>`
+  })
+  document.getElementById("usersTable").innerHTML = html
+})
+
+fetch(api+"/certificates")
+.then(res=>res.json())
+.then(data=>{
+  let html="<tr><th>Name</th><th>Course</th></tr>";
+  data.forEach(c=>{
+    html += `<tr><td>${c.name}</td><td>${c.course}</td></tr>`
+  })
+  document.getElementById("certTable").innerHTML = html
+})

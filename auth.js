@@ -38,3 +38,7 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
     alert('Login Successful! Redirecting to your dashboard...');
     window.location.href = 'dashboard.html';
 });
+
+if(data.msg=="admin"){
+  window.location="admin.html"
+}

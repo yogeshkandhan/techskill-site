@@ -1,117 +1,47 @@
 <!DOCTYPE html>
-<html>
-<head>
-<title>Student Dashboard</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-<div class="dashboard">
-  <h1>Welcome, <span id="username"></span> 👋</h1>
-
-  <div class="stats">
-    <div class="card">Courses Enrolled<br><b>3</b></div>
-    <div class="card">Certificates<br><b id="certCount">0</b></div>
-  </div>
-
-  <h2>My Certificates</h2>
-  <div id="certList"></div>
-
-  <button onclick="logout()">Logout</button>
-</div>
-<select id="course">
-  <option>Python</option>
-  <option>Web Development</option>
-  <option>AI & Data Science</option>
-</select>
-
-<button onclick="generateCert()">Generate Certificate</button>
-
-<script src="script.js"></script>
-</body>
-</html>
-<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard | TechSkill Academy</title>
-    <style>
-        :root {
-            --primary: #2563eb;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
 
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; }
-        
-        /* Simple Sidebar */
-        .sidebar { width: 250px; height: 100vh; background: #0f172a; color: white; padding: 20px; position: fixed; }
-        .sidebar h2 { font-size: 1.2rem; color: #38bdf8; }
-        .nav-links { list-style: none; padding: 0; margin-top: 40px; }
-        .nav-links li { padding: 15px 0; border-bottom: 1px solid #1e293b; cursor: pointer; }
-        .nav-links li:hover { color: #38bdf8; }
-
-        /* Main Content */
-        .main-content { margin-left: 250px; padding: 40px; width: 100%; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
-        
-        /* Progress Cards */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-        .stat-card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .stat-card h3 { margin: 0; font-size: 0.9rem; color: #64748b; }
-        .stat-card p { font-size: 1.8rem; font-weight: bold; margin: 10px 0; }
-
-        /* Progress Bar */
-        .progress-bg { background: #e2e8f0; border-radius: 10px; height: 10px; width: 100%; }
-        .progress-fill { background: var(--primary); height: 10px; border-radius: 10px; width: 65%; } /* Change width to show progress */
-    </style>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
+
 <body>
 
-    <div class="sidebar">
-        <h2>TechSkill</h2>
-        <ul class="nav-links">
-            <li>Dashboard</li>
-            <li>My Courses</li>
-            <li>Certificates</li>
-            <li>Settings</li>
-        </ul>
-    </div>
+<div class="sidebar">
+  <h2>TechSkill</h2>
 
-    <div class="main-content">
-        <div class="header">
-            <h1>Welcome back, Student! 👋</h1>
-            <button style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 5px;">Resume Lesson</button>
-        </div>
+  <a href="dashboard.html"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+  <a href="#"><i class="fa-solid fa-book"></i> My Courses</a>
+  <a href="#"><i class="fa-solid fa-certificate"></i> Certificates</a>
+  <a href="#"><i class="fa-solid fa-user"></i> Profile</a>
+  <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin</a>
+  <a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+</div>
 
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Courses in Progress</h3>
-                <p>3</p>
-            </div>
-            <div class="stat-card">
-                <h3>Completed</h3>
-                <p>12</p>
-            </div>
-            <div class="stat-card">
-                <h3>Learning Hours</h3>
-                <p>48h</p>
-            </div>
-        </div>
+<div class="main">
+  <h1>Welcome, <span id="username"></span> 👋</h1>
 
-        <h2 style="margin-top: 40px;">Current Progress</h2>
-        <div class="stat-card">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4>Python Programming Masterclass</h4>
-                <span>65%</span>
-            </div>
-            <div class="progress-bg">
-                <div class="progress-fill"></div>
-            </div>
-        </div>
-    </div>
+  <div class="cards">
+    <div class="card">📘 Python <br> Progress: 70%</div>
+    <div class="card">🌐 Web Dev <br> Progress: 60%</div>
+    <div class="card">🤖 AI <br> Progress: 40%</div>
+  </div>
+
+  <h2>Generate Certificate</h2>
+  <select id="course">
+    <option>Python</option>
+    <option>Web Development</option>
+    <option>AI & Data Science</option>
+  </select>
+
+  <button onclick="generateCert()">Generate</button>
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
