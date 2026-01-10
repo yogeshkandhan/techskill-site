@@ -64,3 +64,40 @@ def users():
     return jsonify([{"name": u.name, "email": u.email} for u in users])
 
 app.run(debug=True)
+@app.route("/mycertificates/<email>")
+def mycert(email):
+    certs = Certificate.query.filter_by(name=email).all()
+    return jsonify([{"course":c.course} for c in certs])
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
+
+@app.route("/generate-certificate", methods=["POST"])
+def generate_certificate():
+    data = request.json
+    name = data["name"]
+    course = data["course"]
+
+    file = f"certificate_{name}.pdf"
+    c = canvas.Canvas(file, pagesize=A4)
+
+    c.setFont("Helvetica-Bold", 30)
+    c.drawCentredString(300, 700, "TechSkill Academy")
+
+    c.setFont("Helvetica", 22)
+    c.drawCentredString(300, 640, "Certificate of Completion")
+
+    c.setFont("Helvetica", 18)
+    c.drawCentredString(300, 580, f"This is to certify that")
+
+    c.setFont("Helvetica-Bold", 22)
+    c.drawCentredString(300, 540, name)
+
+    c.setFont("Helvetica", 18)
+    c.drawCentredString(300, 500, f"has successfully completed")
+
+    c.setFont("Helvetica-Bold", 20)
+    c.drawCentredString(300, 460, course)
+
+    c.save()
+
+    return jsonify({"file": file})

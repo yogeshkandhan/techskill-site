@@ -58,3 +58,45 @@ window.onload = () => {
     document.getElementById("themeToggle").innerText="☀️";
   }
 }
+function openDashboard(name,email){
+  localStorage.setItem("user",name)
+  localStorage.setItem("email",email)
+  window.location="dashboard.html"
+}
+
+window.onload = () =>{
+  if(document.getElementById("username")){
+    document.getElementById("username").innerText=localStorage.getItem("user")
+
+    fetch("http://127.0.0.1:5000/mycertificates/"+localStorage.getItem("email"))
+    .then(res=>res.json())
+    .then(data=>{
+      document.getElementById("certCount").innerText=data.length
+
+      let html=""
+      data.forEach(c=>{
+        html += `<div class="card">${c.course}</div>`
+      })
+      document.getElementById("certList").innerHTML=html
+    })
+  }
+}
+
+function logout(){
+  localStorage.clear()
+  window.location="index.html"
+}
+function generateCert(){
+  fetch("http://127.0.0.1:5000/generate-certificate",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      name: localStorage.getItem("user"),
+      course: document.getElementById("course").value
+    })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    window.open("http://127.0.0.1:5000/"+data.file)
+  })
+}
