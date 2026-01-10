@@ -243,3 +243,28 @@ button:hover{
   padding: 20px;
   font-size: 20px;
 }
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .course-box {
+    width: 100%;
+    margin: 15px 0;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+.hero {
+  background: url("bg.jpg");
+  background-size: cover;
+  height: 80vh;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
