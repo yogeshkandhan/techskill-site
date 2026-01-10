@@ -268,3 +268,176 @@ button:hover{
   justify-content: center;
   align-items: center;
 }
+/* This is the container for your course cards */
+.course-container {
+    display: grid;
+    /* This line creates 3 columns on desktop, but drops to 1 on mobile automatically */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Enhancing the Card design */
+.course-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.course-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column; /* Stacks links vertically */
+        text-align: center;
+    }
+    
+    nav a {
+        margin: 10px 0;
+        display: block;
+    }
+}
+/* Default Dark Colors */
+:root {
+    --bg-color: #0f172a;
+    --text-color: #ffffff;
+    --card-bg: #1e293b;
+    --accent: #38bdf8;
+}
+
+/* Light Colors */
+.light-theme {
+    --bg-color: #f8fafc;
+    --text-color: #0f172a;
+    --card-bg: #ffffff;
+    --accent: #2563eb;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background 0.3s ease;
+}
+
+.course-card {
+    background-color: var(--card-bg);
+}
+.login-page {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 400px;
+    color: white;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: #1d4ed8;
+}
+
+.back-link {
+    color: #38bdf8;
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+.course-player-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background: #0f172a; /* Dark background for focus */
+}
+
+.video-main {
+    flex: 3; /* Video takes up more space */
+    min-width: 300px;
+}
+
+.lesson-sidebar {
+    flex: 1; /* Sidebar for links */
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+    color: white;
+    min-width: 250px;
+}
+
+.lesson-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.lesson-sidebar li {
+    padding: 10px;
+    border-bottom: 1px solid #334155;
+    cursor: pointer;
+}
+
+.lesson-sidebar li:hover {
+    color: #38bdf8;
+}
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}

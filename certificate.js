@@ -38,3 +38,41 @@ method: "POST",
 headers: {"Content-Type": "application/json"},
 body: JSON.stringify({ name, course })
 });
+function generateCertificate() {
+    const canvas = document.getElementById('certificateCanvas');
+    const ctx = canvas.getContext('2d');
+    const name = document.getElementById('studentName').value || "Your Name";
+
+    // 1. Background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 2. Border
+    ctx.strokeStyle = '#2563eb';
+    ctx.lineWidth = 20;
+    ctx.strokeRect(0, 0, canvas.width, canvas.height);
+
+    // 3. Text - Title
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 50px Georgia';
+    ctx.textAlign = 'center';
+    ctx.fillText('Certificate of Achievement', 400, 150);
+
+    // 4. Content
+    ctx.font = '25px Arial';
+    ctx.fillText('This is to certify that', 400, 250);
+
+    // 5. User Name (The dynamic part!)
+    ctx.fillStyle = '#2563eb';
+    ctx.font = 'italic bold 45px cursive';
+    ctx.fillText(name, 400, 330);
+
+    // 6. Footer
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '20px Arial';
+    ctx.fillText('Has successfully completed the Web Development Course', 400, 420);
+    ctx.fillText('TechSkill Academy | 2026', 400, 520);
+}
+
+// Run once on load
+window.onload = generateCertificate;

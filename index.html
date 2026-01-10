@@ -4,8 +4,17 @@
 <meta charset="UTF-8">
 <title>TechSkill Academy</title>
 <link rel="stylesheet" href="style.css">
-</head>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<title>TechSkill Academy - Learn IT Skills</title>
+<meta name="description" content="Master Python, Web Development, and AI with TechSkill Academy.">
 
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yogeshkandhan.github.io/techskill-site/">
+<meta property="og:title" content="TechSkill Academy | Build Your Career">
+<meta property="og:description" content="Free and professional IT courses for students.">
+<meta property="og:image" content="link-to-your-thumbnail.png">
+</head>
+<div class="course-card" data-aos="fade-up"> ... </div>
 <body>
     <div class="bubbles">
   <span></span>
@@ -79,6 +88,10 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
 </body>
 </html>
 <div class="hero">
@@ -97,3 +110,16 @@
   <textarea name="message" placeholder="Your Message"></textarea>
   <button type="submit">Send</button>
 </form>
+<div class="search-container" style="text-align: center; margin-bottom: 40px;">
+    <input type="text" id="courseSearch" placeholder="Search for a course (e.g. Python)..." 
+           style="padding: 15px; width: 60%; max-width: 500px; border-radius: 30px; border: 2px solid #2563eb; outline: none; font-size: 1rem;">
+</div>
+<div class="pdf-container">
+    <h3>Course Syllabus</h3>
+    <embed src="ai_data_science_tutorial" type="application/pdf" width="100%" height="600px" />
+    <embed src="python_tutorial" type="application/pdf" width="100%" height="600px" />
+    <embed src="web_developer_tutorial" type="application/pdf" width="100%" height="600px" />
+</div>
+<a href="pdf" download="Web_Development_Notes" class="download-btn">
+   📥 Download Study Material (PDF)
+</a>

@@ -30,3 +30,11 @@ if(data.msg === "success"){
 }
 });
 }
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // In a real app, you would check the database here.
+    // For now, let's simulate a successful login!
+    alert('Login Successful! Redirecting to your dashboard...');
+    window.location.href = 'dashboard.html';
+});

@@ -22,3 +22,20 @@
 
 </body>
 </html>
+<div class="cert-container" style="text-align: center; padding: 50px;">
+    <h1>Generate Your Certificate</h1>
+    <p>Enter your name to receive your TechSkill Academy award.</p>
+    
+    <input type="text" id="studentName" placeholder="Enter Full Name" 
+           style="padding: 10px; width: 300px; border-radius: 5px; border: 1px solid #ccc;">
+    
+    <button onclick="generateCertificate()" 
+            style="padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">
+        Generate PDF
+    </button>
+
+    <div style="margin-top: 30px;">
+        <canvas id="certificateCanvas" width="800" height="600" 
+                style="border: 10px solid #0f172a; max-width: 100%; height: auto;"></canvas>
+    </div>
+</div>

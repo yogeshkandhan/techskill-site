@@ -103,3 +103,42 @@ function generateCert(){
 function downloadCert(){
   window.open("certificate.html");
 }
+const themeToggle = document.querySelector('#theme-toggle'); // Make sure your button has this ID
+const currentTheme = localStorage.getItem('theme');
+
+// 1. Check for saved user preference
+if (currentTheme) {
+    document.body.classList.add(currentTheme);
+}
+
+// 2. Handle the click event
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-theme');
+    
+    let theme = 'dark'; // default
+    if (document.body.classList.contains('light-theme')) {
+        theme = 'light';
+    }
+    
+    // Save the choice to localStorage
+    localStorage.setItem('theme', theme);
+});
+const searchInput = document.getElementById('courseSearch');
+const courseCards = document.querySelectorAll('.course-card'); // Make sure your cards have this class
+
+searchInput.addEventListener('input', (e) => {
+    const searchValue = e.target.value.toLowerCase();
+
+    courseCards.forEach(card => {
+        // Look for the title inside the card (usually an <h3>)
+        const title = card.querySelector('h3').textContent.toLowerCase();
+        
+        if (title.includes(searchValue)) {
+            card.style.display = "block";
+            card.style.opacity = "1";
+        } else {
+            card.style.display = "none";
+            card.style.opacity = "0";
+        }
+    });
+});
