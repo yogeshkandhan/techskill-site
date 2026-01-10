@@ -7,21 +7,30 @@
 </head>
 
 <body>
+    <div class="bubbles">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
 
 <header>
     <h1>TechSkill Academy</h1>
     <p>Learn Programming & IT Skills Online</p>
 </header>
 
-<nav>
-    <a href="#">Home</a>
-    <a href="#courses">Courses</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#"onclick="logout()">Logout</a>
+<nav class="top-nav">
+  <h2 class="logo">TechSkill</h2>
+  <div id="navLinks">
+    <a href="index.html">Home</a>
     <a href="certificate.html">Certificate</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="#" onclick="logout()" id="logoutBtn" style="display:none">Logout</a>
+  </div>
+  <button id="themeToggle" onclick="toggleTheme()">🌙</button>
 </nav>
-
 <section class="hero">
     <h2>Build Your Career with Tech Skills</h2>
     <p>Learn Python, Web Development, AI, and more</p>

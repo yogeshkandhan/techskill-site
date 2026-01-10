@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 style="text-align:center">Admin Dashboard</h2>
+
+<div class="section light">
+    <input type="password" id="adminPass" placeholder="Enter Admin Password">
+    <button onclick="loginAdmin()">Login</button>
+    <p id="msg"></p>
+</div>
+
+<div id="panel" style="display:none" class="section">
+    <h3>Registered Users</h3>
+    <ul id="cerList" class="grid"></ul>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

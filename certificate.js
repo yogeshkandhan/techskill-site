@@ -33,3 +33,8 @@ function download() {
     link.href = canvas.toDataURL();
     link.click();
 }
+fetch("http://127.0.0.1:5000/certificate", {
+method: "POST",
+headers: {"Content-Type": "application/json"},
+body: JSON.stringify({ name, course })
+});

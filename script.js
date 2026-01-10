@@ -26,3 +26,35 @@ function logout() {
     alert("Logged out");
     window.location.href = "login.html";
 }
+window.onload = () => {
+  let user = localStorage.getItem("loggedUser");
+
+  if(user){
+    document.getElementById("loginBtn").style.display="none";
+    document.getElementById("logoutBtn").style.display="inline";
+  }
+}
+data.forEach(c => {
+ let div = document.createElement("div");
+ div.className="card";
+ div.innerHTML = `<h3>${c.course}</h3><p>Issued to: ${c.name}</p>`;
+ list.appendChild(div);
+});
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+
+  if(document.body.classList.contains("dark")){
+    localStorage.setItem("theme","dark");
+    document.getElementById("themeToggle").innerText="☀️";
+  } else {
+    localStorage.setItem("theme","light");
+    document.getElementById("themeToggle").innerText="🌙";
+  }
+}
+
+window.onload = () => {
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+    document.getElementById("themeToggle").innerText="☀️";
+  }
+}
